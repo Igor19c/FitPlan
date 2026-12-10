@@ -1,5 +1,5 @@
 const express = require('express');
-const authenticate = require('../middleware/auth');
+const { authenticate } = require('../middleware/auth');
 const router = express.Router();
 
 const GOALS = ['strength', 'toning', 'cardio'];
@@ -34,6 +34,12 @@ router.put('/', authenticate, (req, res) => {
   }
   // TODO: update users and user_equipment in the database
   res.json(req.body);
+});
+
+// DELETE /api/profile
+router.delete('/', authenticate, (req, res) => {
+  // TODO: delete the user; their plans, sessions and logs are deleted with them (ON DELETE CASCADE)
+  res.json({ message: 'Account deleted' });
 });
 
 module.exports = router;
