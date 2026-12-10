@@ -1,0 +1,167 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "FitPlan API", "version": "1.0.0" },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": { "error": { "type": "string" } }
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "full_name": { "type": "string" },
+              "email": { "type": "string" },
+              "role": { "type": "string", "enum": ["user", "admin"] }
+            }
+          },
+          "token": { "type": "string" }
+        }
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "full_name": { "type": "string" },
+          "email": { "type": "string" },
+          "goal": { "type": "string", "enum": ["strength", "toning", "cardio"] },
+          "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+          "available_minutes": { "type": "integer" },
+          "weight_kg": { "type": "number" },
+          "age": { "type": "integer" },
+          "gender": { "type": "string", "enum": ["male", "female"] },
+          "equipment_ids": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Register a new user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["full_name", "email", "password"],
+                "properties": {
+                  "full_name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created, with a JWT",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthResponse" } } }
+          },
+          "400": { "description": "Missing or invalid fields" },
+          "409": { "description": "Email already registered" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Log in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User details and a JWT",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthResponse" } } }
+          },
+          "400": { "description": "Missing fields" },
+          "401": { "description": "Wrong email or password" }
+        }
+      }
+    },
+    "/api/dashboard": {
+      "get": {
+        "tags": ["Dashboard"],
+        "summary": "Dashboard data for the logged-in user",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "from", "in": "query", "required": false, "schema": { "type": "string", "format": "date" }, "description": "Start date. Default: one month ago." },
+          { "name": "to", "in": "query", "required": false, "schema": { "type": "string", "format": "date" }, "description": "End date. Default: today." }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workout statistics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "workouts_this_week": { "type": "integer" },
+                    "workouts_in_range": { "type": "integer" },
+                    "last_workout_date": { "type": "string", "format": "date", "nullable": true },
+                    "weekly_chart": { "type": "array", "items": { "type": "object" } },
+                    "recent_sessions": { "type": "array", "items": { "type": "object" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing or invalid token" }
+        }
+      }
+    },
+    "/api/profile": {
+      "get": {
+        "tags": ["Profile"],
+        "summary": "Get the logged-in user's profile",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Profile and equipment",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Profile" } } }
+          },
+          "401": { "description": "Missing or invalid token" }
+        }
+      },
+      "put": {
+        "tags": ["Profile"],
+        "summary": "Update the logged-in user's profile",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Profile" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated profile",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Profile" } } }
+          },
+          "400": { "description": "Invalid values" },
+          "401": { "description": "Missing or invalid token" }
+        }
+      }
+    }
+  }
+}
