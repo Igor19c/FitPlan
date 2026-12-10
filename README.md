@@ -1,134 +1,67 @@
-# \# FitPlan
+# FitPlan
 
-# 
+Workout plan generator: builds a personal workout from the user's available time, goal, level and equipment, guides the user through it, logs the results and tracks progress.
 
-# Workout plan generator: builds a personal workout from the user's available time, goal, level and equipment, guides the user through it, logs the results and tracks progress.
+Course 10266 – Web Platform Development. Authors: Kristina Goldin, Igor Cicati.
 
-# 
+## Tech stack
 
-# Course 10266 – Web Platform Development. Authors: Kristina Goldin, Igor Cicati.
+- Client: React (Vite)
+- Server: Node.js + Express
+- Database: MySQL
+- Auth: JWT
+- API testing: Postman
 
-# 
+## Project structure
 
-# \## Tech stack
+```
+fitplan/
+├── client/    # React app
+├── server/    # Express API
+└── README.md
+```
 
-# 
+## First-time setup (each participant)
 
-# \- Client: React (Vite)
+Prerequisites: Git, Node.js (LTS), MySQL, VS Code, Postman.
 
-# \- Server: Node.js + Express
+```bash
+git clone <repository-url>
+cd fitplan
 
-# \- Database: MySQL
+cd server
+npm install
+cp .env.example .env
+cd ../client
+npm install
+```
 
-# \- Auth: JWT
+Edit `server/.env` with your local database credentials. Never commit `.env`.
 
-# \- API testing: Postman
+## Running
 
-# 
+Two terminals:
 
-# \## Project structure
+```bash
+# Terminal 1 – server (port 3000)
+cd server
+npm run dev
 
-# 
+# Terminal 2 – client (port 5173)
+cd client
+npm run dev
+```
 
-# ```
+Server health check: http://localhost:3000/api/health returns `{"status":"ok"}`.
 
-# fitplan/
+## Task split
 
-# ├── client/    # React app
+**Kristina**
+- Server: database, profile and dashboard, workout generator, calories feature
+- Client: app structure and navigation, register / login / home screens
 
-# ├── server/    # Express API
+**Igor**
+- Server: auth and permissions, exercises and equipment, manual plans, workout log, swap-exercise feature
+- Client: exercises library and exercise details screens
 
-# └── README.md
-
-# ```
-
-# 
-
-# \## First-time setup (each participant)
-
-# 
-
-# Prerequisites: Git, Node.js (LTS), MySQL, VS Code, Postman.
-
-# 
-
-# ```bash
-
-# git clone <repository-url>
-
-# cd fitplan
-
-# 
-
-# cd server
-
-# npm install
-
-# cp .env.example .env
-
-# cd ../client
-
-# npm install
-
-# ```
-
-# 
-
-# Edit `server/.env` with your local database credentials. Never commit `.env`.
-
-# 
-
-# \## Running
-
-# 
-
-# Two terminals:
-
-# 
-
-# ```bash
-
-# \# Terminal 1 – server (port 3000)
-
-# cd server
-
-# npm run dev
-
-# 
-
-# \# Terminal 2 – client (port 5173)
-
-# cd client
-
-# npm run dev
-
-# ```
-
-# 
-
-# Server health check: http://localhost:3000/api/health returns `{"status":"ok"}`.
-
-# 
-
-# \## Task split
-
-# 
-
-# \*\*Kristina\*\*
-
-# \- Server: database, profile and dashboard, workout generator, calories feature
-
-# \- Client: app structure and navigation, register / login / home screens
-
-# 
-
-# \*\*Igor\*\*
-
-# \- Server: auth and permissions, exercises and equipment, manual plans, workout log, swap-exercise feature
-
-# \- Client: exercises library and exercise details screens
-
-# 
-
-# Shared: Postman collection for all endpoints. Deadlines are in section 7 of the specification document.
-
+Shared: Postman collection for all endpoints. Deadlines are in section 7 of the specification document.
